@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://consentdrop.gstmaker.com">
-    <img src="https://consentdrop.gstmaker.com/logo.png" alt="ConsentDrop Logo" width="120" />
+    <img src="https://github.com/adityasysnet/Consent-Drop/blob/main/icon.jpg?raw=true" alt="ConsentDrop Logo" width="120" />
   </a>
 </p>
 
