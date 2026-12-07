@@ -1,258 +1,88 @@
-<!-- Replace logo URL below if needed -->
 <p align="center">
   <a href="https://consentdrop.gstmaker.com">
-    <img src="https://github.com/adityasysnet/Consent-Drop/blob/main/icon.jpg" alt="ConsentDrop Logo" width="120" />
+    <img src="https://consentdrop.gstmaker.com/logo.png" alt="ConsentDrop Logo" width="120" />
   </a>
 </p>
 
-# ConsentDrop
+<h1 align="center">ConsentDrop</h1>
 
-**1-Line DPDP Consent & Data-Rights Kit for Indian Websites, D2C Stores, and Web Agencies.**
+<p align="center">
+  <strong>1-Line DPDP Act, 2023 &amp; DPDP Rules, 2025 Consent &amp; Data-Rights Kit for Indian Websites, D2C Stores &amp; Agencies.</strong>
+</p>
 
-🌐 **Live:** [https://consentdrop.gstmaker.com](https://consentdrop.gstmaker.com) &nbsp;|&nbsp; 📚 **Docs:** [/docs](https://consentdrop.gstmaker.com/docs) &nbsp;|&nbsp; 🛠️ **Free Tools:** [/free-tools](https://consentdrop.gstmaker.com/free-tools) &nbsp;|&nbsp; 🗺️ **Roadmap:** [/roadmap](https://consentdrop.gstmaker.com/roadmap) &nbsp;|&nbsp; ✉️ **Support:** `support@gstmaker.com`
-
-ConsentDrop is a lightweight, self-serve privacy engineering tool built specifically for India's **Digital Personal Data Protection (DPDP) Act, 2023** and **DPDP Rules, 2025** (core operational obligations taking effect on **13 May 2027**). Instead of ₹50,000–₹4,00,000 enterprise retainers, ConsentDrop lets small businesses and agencies add itemized multilingual consent notices, tamper-evident consent logs, and a hosted data-erasure portal in under 5 minutes using a single `<script>` tag.
-
-> **Important Regulatory Note:** ConsentDrop is a technical consent-logging and data-rights workflow tool—not legal advice, and **not** a DPBI-registered "Consent Manager" under the DPDP Rules. Businesses remain responsible for their own legal compliance and internal data deletion processes.
-
----
-
-## Table of Contents
-
-1. [Why ConsentDrop?](#why-consentdrop)
-2. [Target Users](#target-users)
-3. [Core Features](#core-features)
-4. [Freemium Tiers](#freemium-tiers)
-5. [Tech Stack](#tech-stack)
-6. [End-to-End Application Workflow](#end-to-end-application-workflow)
-7. [Security & Privacy Architecture](#security--privacy-architecture)
-8. [Suggested Repository Structure](#suggested-repository-structure)
-9. [Local Development Setup](#local-development-setup)
-10. [Product Roadmap](#product-roadmap)
+<p align="center">
+  <a href="https://consentdrop.gstmaker.com">🌐 Live App</a> •
+  <a href="https://consentdrop.gstmaker.com/docs">📚 Docs</a> •
+  <a href="https://consentdrop.gstmaker.com/free-tools">🛠️ Free Tools</a> •
+  <a href="https://consentdrop.gstmaker.com/dpdp-scanner">🔍 Free DPDP Scanner</a> •
+  <a href="https://consentdrop.gstmaker.com/roadmap">🗺️ Roadmap</a>
+</p>
 
 ---
 
 ## Why ConsentDrop?
 
-Ahead of the **13 May 2027** DPDP operational deadline, Indian websites collecting personal data (names, phone numbers, emails, leads) must:
-- Present clear, itemized consent notices in English and Indian regional languages before collecting personal data (Rule 3).
-- Maintain verifiable proof of consent (*who* consented, *when*, *which notice version*, and *for what purpose*).
-- Provide an accessible way for users (Data Principals) to withdraw consent or request data erasure (Rule 8) and publish grievance contact details (Rule 9).
+India's **Digital Personal Data Protection (DPDP) Act, 2023** requires websites collecting personal data to show standalone **Rule 3** consent notices in Indian languages, block optional trackers before opt-in (**Section 6**), keep verifiable proof of consent (**Section 6(10)**), and offer easy consent withdrawal &amp; erasure (**Rule 9**).
 
-Global GDPR cookie tools are dollar-priced and ignore Indian DPDP requirements, while Indian enterprise privacy suites price out small teams. ConsentDrop bridges that gap with INR pricing, zero sales calls, and near-zero setup friction.
+ConsentDrop gives Indian businesses and agencies a complete, lightweight compliance layer in **under 5 minutes**—starting at **₹0/month**.
 
 ---
 
-## Target Users
+## Key Features
 
-### Primary Growth Channel (Multipliers)
-- **Indian Web Agencies & Freelance Developers (WordPress / Shopify / Webflow):** Manage 10–30+ client websites and need a fast, white-label way to deploy DPDP readiness across clients while charging their own setup fee.
-
-### Direct SMB Buyers
-- **D2C & E-Commerce Stores:** Shopify and WooCommerce brands collecting checkout, newsletter, and WhatsApp leads.
-- **Bootstrapped SaaS & Startups:** Early-stage tech teams needing clean compliance basics for enterprise/investor due diligence.
-- **Lead-Gen Businesses:** Coaching institutes, EdTech portals, diagnostic labs, dental clinics, and real estate portals capturing phone numbers via web forms.
-
----
-
-## Core Features
-
-### 1. Free DPDP Website Scanner (Lead Magnet)
-- Public URL scanner on the landing page requiring no login.
-- Performs lightweight HTML & header inspection to detect missing privacy/notice links, unprotected lead forms, missing grievance contact details, and unblocked third-party trackers (Meta Pixel, GTM, etc.).
-- Generates a shareable **DPDP Readiness Gap Report** with a direct CTA to fix issues using ConsentDrop.
-
-### 2. 1-Line Multilingual Consent Widget (`widget.js`)
-- Ultra-lightweight (<10 KB minified) vanilla JS snippet served via Cloudflare CDN.
-- Displays itemized purpose checkboxes (no pre-ticked boxes) and clean notices in **English, Hindi, and major Indian regional languages**.
-- Hooks into standard HTML, WordPress, and Shopify forms before submission.
-
-### 3. Tamper-Evident Consent Vault
-- Logs every consent event with `site_key`, `notice_version`, `accepted_purposes`, `timestamp`, hashed visitor identifier, and a `SHA-256` payload hash.
-- One-click **Audit Trail Export (CSV / PDF)** filtered by date range, domain, or user email/phone hash.
-
-### 4. Hosted Data-Rights & Withdrawal Portal
-- Auto-generated hosted page per domain: `https://consentdrop.in/privacy/<domain-slug>` (or custom subdomain on Agency plans).
-- Visitors can verify their email/phone via OTP/magic link to withdraw consent or submit a data erasure ticket.
-- Automatically sends email or webhook notifications to the business owner with a statutory completion checklist.
-
-### 5. Multi-Client Agency Dashboard
-- Manage multiple client domains under one login.
-- Generate client-facing PDF readiness reports and white-label the footer badge and Data-Rights portal.
+- **1-Line Widget (`widget.js`):** `<10 KB` gzipped script served via Cloudflare R2 CDN (`defer`, zero origin load).
+- **12 Indian Languages:** Built-in support for English, Hindi, Kannada, Marathi, Tamil, Telugu, Bengali, Gujarati, Malayalam, Punjabi, Odia, and Urdu.
+- **Automatic Script Blocking:** Block GA4, GTM, and Meta Pixel before consent using `type="text/plain" data-consent-category="..."`.
+- **4-Corner Draggable Preferences Pill:** Visitors can re-open preferences, drag the pill to any corner, hide for the session, or download a JSON consent receipt (`UTC` + `IST`).
+- **Under-18 Age-Gate (Section 9):** Per-site opt-in Age-Gate with zero-tracking mode and SHA-256 hashed guardian affirmation.
+- **Tamper-Evident Audit Vault:** Append-only PostgreSQL consent logs with server-side `SHA-256` payload hashes and CSV/JSON export.
+- **Hosted Data-Rights Portal (`/privacy/[domain]`):** Supports **Withdraw**, **Erase**, **Access**, and **Correction** requests with Grievance Officer email alerts.
+- **DPDP Compliance Kit (`/compliance-kit`):** RoPA CSV generator, 72-hour DPBI &amp; user breach templates, and Section 5(2) backfill notices.
+- **Strict Domain Origin Lock:** `site_key` logging is strictly locked to your registered domain.
 
 ---
 
-## Freemium Tiers
+## Quick Start
 
-| Plan | Price (INR) | Limits & Key Unlocks |
+Paste this 1-line `<script>` inside `<head>` or before `</body>`:
+
+```html
+<script
+  src="https://consentdrop-cdn.gstmaker.com/widget.js"
+  data-site-key="cd_live_your_site_key"
+  defer
+></script>
+```
+
+Link your hosted Data-Rights Portal in your website footer:
+
+```html
+<a href="https://consentdrop.gstmaker.com/privacy/yourdomain.com">
+  Manage My Data
+</a>
+```
+
+---
+
+## Pricing (INR)
+
+| Plan | Price | Limits |
 |---|---|---|
-| **Free Forever** | ₹0 | 1 domain, 500 consent logs/mo, English notice, 30-day log history, *"Powered by ConsentDrop"* badge |
-| **Business** | ₹499/mo or ₹4,999/yr | Remove branding, 25,000 logs/mo, 3-year audit export (PDF/CSV), Hindi + regional languages, erasure email alerts |
-| **Agency** | ₹1,999/mo or ₹19,999/yr | Up to 15 client domains, multi-client workspace, white-label Data-Rights portal, client PDF reports |
+| **Free Forever** | **₹0 / month** | 1 domain, 2,000 logs/month, English notice |
+| **Business** | **₹499 / month** *(₹4,999/yr)* | 3 domains, 25,000 logs/month, 12 languages, 3-yr export |
+| **Agency** | **₹1,999 / month** *(₹19,999/yr)* | 15 client domains, 100,000 logs/month, white-label portal |
+| **Done-For-You Setup** | **₹4,999 one-time** | Complete 24-hour technical installation &amp; script-blocking |
 
 ---
 
-## Tech Stack
+## Disclaimer
 
-Built as a **100% TypeScript serverless stack** with no separate backend language or traditional server management:
-
-| Layer | Technology | Role |
-|---|---|---|
-| **Frontend & App Shell** | Next.js (App Router), TypeScript, Tailwind CSS | Landing page, Free Scanner UI, SaaS Dashboard, Hosted Data-Rights Portal |
-| **App Hosting** | Cloudflare Workers (via OpenNext) | Commercial-friendly low-cost Next.js deployment |
-| **Database & Auth** | Supabase (PostgreSQL + Supabase Auth) | Multi-tenant database, RLS policies, Google OAuth & Magic Link login |
-| **Public APIs & Webhooks** | Supabase Edge Functions (Deno / TypeScript) | High-frequency consent ingestion, erasure submissions, Razorpay webhooks |
-| **Embeddable Widget** | Vanilla JS (esbuild bundled, <10 KB) | Drop-in consent banner and form interceptor |
-| **Widget Hosting** | Cloudflare R2 + Cloudflare CDN | Zero-egress static hosting for `widget.js` and cached domain JSON configs |
-| **Transactional Email** | Resend / Brevo | Erasure ticket alerts, OTP verification, onboarding emails |
-| **Billing** | Razorpay Subscriptions | INR UPI/Card recurring billing & annual plans |
+ConsentDrop is a technical consent-logging and data-rights workflow tool—not formal legal advice, and not a DPBI-registered "Consent Manager" under Rule 4.
 
 ---
 
-## End-to-End Application Workflow
+## Support & Links
 
-### 1. Discovery & Landing Page (`/`)
-- Visitor lands on the homepage explaining the May 2027 DPDP deadline and 5-minute setup.
-- Visitor enters their website URL into the **Free DPDP Scanner** (`/scan`).
-- Next.js Route Handler fetches the target URL HTML (with strict timeout & SSRF protection), parses forms/trackers/policy links via `cheerio`, and renders an instant gap score + fix checklist.
-
-### 2. Authentication (`/login` & `/signup`)
-- Powered by **Supabase Auth**.
-- Supports **1-Click Google OAuth** (primary) and **Email Magic Link**.
-- On first login, a Postgres trigger automatically provisions a `profiles` row, a default `workspace` (Free tier), and redirects to `/onboarding`.
-
-### 3. Onboarding Flow (`/onboarding`)
-1. **Add Website:** Enter domain name (e.g., `mybrand.in`) and business name.
-2. **Configure Notice:** Select data collection purposes (Order Fulfillment, Support, Marketing), pick languages (English/Hindi), and enter Grievance Officer email.
-3. **Publish Config:** Dashboard saves notice version (`v1`) to Postgres and pushes a cached public config JSON to Cloudflare R2.
-4. **Copy Snippet:** User gets their 1-line script tag:
-   ```html
-   <script src="[https://cdn.consentdrop.in/widget.js](https://cdn.consentdrop.in/widget.js)" data-site-key="cd_live_xxxxxxxx" defer></script>
-   ```
-
-### 4. SaaS Dashboard (`/dashboard`)
-- **Overview:** Total consents captured, active domains, monthly quota meter, and pending erasure tickets.
-- **Sites & Notices:** Edit notice wording (every edit increments `notice_version` automatically so historical logs preserve exact past text).
-- **Consent Vault:** Searchable table of consent records with CSV/PDF audit export.
-- **Data-Rights Inbox:** Track open/completed withdrawal and deletion requests with resolution timestamps.
-- **Agency Switcher:** Toggle between client domains and manage white-label settings.
-- **Billing:** Upgrade/downgrade plans via Razorpay Checkout; Razorpay webhooks sync active plan limits to Postgres.
-
-### 5. Live Visitor Consent Flow (Client Website)
-1. Visitor opens `mybrand.in`. Browser loads cached `widget.js` + `v1` notice config from Cloudflare CDN (zero load on Supabase).
-2. Visitor interacts with the consent banner or submits a hooked form.
-3. `widget.js` sends a `POST /log-consent` request to a **Supabase Edge Function** with `site_key`, `notice_version`, `purposes`, and anonymized/hashed visitor identifier.
-4. Edge Function verifies the request `Origin` matches the registered domain, computes a `SHA-256` payload hash, and inserts an immutable row into `consent_logs`.
-
-### 6. Visitor Erasure / Withdrawal Flow (`/privacy/[domain]`)
-1. Visitor clicks the *"Manage My Data"* link in the client website's footer.
-2. Opens the hosted Next.js portal branded for that client.
-3. Visitor verifies their email/phone via OTP and submits a **Withdraw Consent** or **Erase My Data** request.
-4. Edge Function logs the timestamped ticket in `erasure_requests` and dispatches an instant email/webhook alert to the business owner.
-
----
-
-## Security & Privacy Architecture
-
-- **Append-Only Consent Vault (Tamper-Evident):** A PostgreSQL `BEFORE UPDATE OR DELETE` trigger blocks modifications or deletions on `consent_logs`, ensuring audit trails cannot be silently altered.
-- **Cryptographic Proof (`SHA-256`):** Each consent log stores a server-computed `SHA-256` hash of `(site_id + subject_hash + notice_version + purposes + timestamp)`.
-- **Strict Tenant Isolation (RLS):** Every dashboard table enforces Supabase **Row Level Security (RLS)** policies scoped to `auth.uid()` and `workspace_members`, preventing cross-account data access.
-- **Domain Origin Lock & Rate Limiting:** Public Edge Functions validate the HTTP `Origin` header against the domain registered to `site_key`, combined with Cloudflare Edge rate limiting to block log-flooding spam.
-- **Data Minimization:** ConsentDrop never intercepts or stores sensitive form values (like passwords, medical notes, or payment info)—only consent metadata, notice version, and hashed subject references.
-- **Webhook Integrity:** All Razorpay billing webhooks verify the `x-razorpay-signature` header using HMAC-SHA256 via Web Crypto APIs before updating subscription status.
-- **SSRF Protection on Free Scanner:** The scanner validates DNS resolution and blocks private/loopback IP ranges (`127.0.0.0/8`, `10.0.0.0/8`, `169.254.169.254`, etc.), enforces a 5-second timeout, and caps response body size at 2 MB.
-
----
-
-## Suggested Repository Structure
-
-```text
-consentdrop/
-├── apps/
-│ ├── web/ # Next.js App Router (Dashboard, Landing, Scanner, Portal)
-│ │ ├── app/
-│ │ │ ├── (marketing)/ # Landing page, pricing, /scan
-│ │ │ ├── (auth)/ # /login, /auth/callback (Google OAuth)
-│ │ │ ├── (dashboard)/ # /dashboard, /sites, /logs, /erasure, /billing
-│ │ │ ├── privacy/[domain]/ # Hosted Data-Rights & Withdrawal Portal
-│ │ │ └── api/ # Scanner route, CSV/PDF export handlers
-│ │ └── lib/ # Supabase clients, PDF/CSV builders, scanner parser
-│ └── widget/ # Vanilla JS embeddable script (bundled via esbuild -> R2)
-├── supabase/
-│ ├── migrations/ # Postgres tables, RLS policies, append-only triggers
-│ └── functions/
-│ ├── log-consent/ # Public consent ingestion Edge Function
-│ ├── submit-erasure/ # Erasure/withdrawal ticket + email trigger
-│ └── razorpay-webhook/ # Subscription & billing sync
-└── README.md
-```
-
----
-
-## Local Development Setup
-
-### Prerequisites
-- Node.js 20+
-- Supabase CLI (`npm install -g supabase`)
-- Cloudflare Wrangler CLI (for widget R2 & Workers deployment)
-
-### 1. Clone & Install
-```bash
-git clone [https://github.com/](https://github.com/)<your-username>/consentdrop.git
-cd consentdrop
-npm install
-```
-
-### 2. Configure Environment Variables
-Create `apps/web/.env.local`:
-
-```env
-# Supabase
-NEXT_PUBLIC_SUPABASE_URL=[https://your-project.supabase.co](https://your-project.supabase.co)
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
-SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
-
-# App & CDN
-NEXT_PUBLIC_APP_URL=http://localhost:3000
-NEXT_PUBLIC_WIDGET_CDN_URL=[https://cdn.consentdrop.in](https://cdn.consentdrop.in)
-
-# Cloudflare R2 (for publishing cached site configs)
-R2_ACCOUNT_ID=your-r2-account-id
-R2_ACCESS_KEY_ID=your-r2-key
-R2_SECRET_ACCESS_KEY=your-r2-secret
-R2_BUCKET_NAME=consentdrop-public
-
-# Email (Resend)
-RESEND_API_KEY=re_xxxxxxxxx
-
-# Billing (Razorpay)
-NEXT_PUBLIC_RAZORPAY_KEY_ID=rzp_test_xxxxxxxx
-RAZORPAY_KEY_SECRET=your-razorpay-secret
-RAZORPAY_WEBHOOK_SECRET=your-webhook-secret
-```
-
-### 3. Run Database Migrations & Edge Functions
-```bash
-supabase start
-supabase db push
-supabase functions serve --env-file ./supabase/.env.local
-```
-
-### 4. Start Next.js Dev Server & Widget Watcher
-```bash
-npm run dev
-```
-
----
-
-## Product Roadmap
-
-- **Phase 1 — Validation & MVP:** Free DPDP Website Scanner, Google Login, 1-line JS widget (English + Hindi), tamper-evident Postgres Consent Vault, CSV export, Hosted Erasure Portal, Razorpay billing.
-- **Phase 2 — Marketplace Distribution:** Official **WordPress Plugin** (auto-hooks WPForms, Contact Form 7, WooCommerce) and **Shopify App** (Theme App Extension).
-- **Phase 3 — Retention & Expansion:** 8+ Indian regional languages, WhatsApp/SMS marketing opt-in consent logs, scheduled monthly tracker re-scans, and automated vendor deletion reminders.
-
----
-
-## License
-
-Proprietary — All rights reserved. (Update license if open-sourcing the widget or scanner.)
+- **Website:** [https://consentdrop.gstmaker.com](https://consentdrop.gstmaker.com)
+- **Support Email:** `support@gstmaker.com`
+- **YouTube:** [GST Maker (@gstmaker)](https://www.youtube.com/@gstmaker)
