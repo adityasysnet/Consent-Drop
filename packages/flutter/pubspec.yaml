@@ -1,0 +1,20 @@
+name: consentdrop
+description: Official Flutter & Dart SDK for ConsentDrop — India DPDP Act, 2023 & DPDP Rules, 2025 Consent Management.
+version: 1.0.0
+homepage: https://consentdrop.gstmaker.com
+repository: https://github.com/adityasysnet/Consent-Drop/tree/main/packages/flutter
+issue_tracker: https://github.com/adityasysnet/Consent-Drop/issues
+documentation: https://consentdrop.gstmaker.com/docs
+
+topics:
+  - dpdp
+  - consent
+  - privacy
+  - india
+  - compliance
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  http: ^1.2.0

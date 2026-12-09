@@ -1,0 +1,57 @@
+{
+  "name": "@consentdrop/react",
+  "version": "1.0.0",
+  "description": "Official React & Next.js SDK for ConsentDrop — India DPDP Act, 2023 & DPDP Rules, 2025 Consent Management.",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup src/index.tsx --format cjs,esm --dts --clean",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "dpdp",
+    "india",
+    "consent",
+    "privacy",
+    "cmp",
+    "react",
+    "nextjs"
+  ],
+  "author": "ConsentDrop (GST Maker) <support@gstmaker.com>",
+  "license": "MIT",
+  "homepage": "https://consentdrop.gstmaker.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/adityasysnet/Consent-Drop.git",
+    "directory": "packages/react"
+  },
+  "bugs": {
+    "url": "https://github.com/adityasysnet/Consent-Drop/issues"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0"
+  },
+  "devDependencies": {
+    "react": "^19.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.0.0",
+    "@types/react": "^19.0.0"
+  }
+}
