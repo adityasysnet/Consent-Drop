@@ -1,7 +1,7 @@
 <!-- Replace logo URL below if needed -->
 <p align="center">
   <a href="https://consentdrop.gstmaker.com">
-    <img src="https://github.com/adityasysnet/consentdrop/blob/main/icon.jpg" alt="ConsentDrop Logo" width="120" />
+    <img src="https://github.com/adityasysnet/Consent-Drop/blob/main/icon.gif?raw=true" alt="ConsentDrop Logo" width="120" />
   </a>
 </p>
 
