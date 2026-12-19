@@ -72,11 +72,17 @@ Global GDPR cookie tools are dollar-priced and ignore Indian DPDP requirements, 
 - One-click **Audit Trail Export (CSV / PDF)** filtered by date range, domain, or user email/phone hash.
 
 ### 4. Hosted Data-Rights & Withdrawal Portal
-- Auto-generated hosted page per domain: `https://consentdrop.in/privacy/<domain-slug>` (or custom subdomain on Agency plans).
-- Visitors can verify their email/phone via OTP/magic link to withdraw consent or submit a data erasure ticket.
-- Automatically sends email or webhook notifications to the business owner with a statutory completion checklist.
+- Auto-generated hosted page per domain: `https://consentdrop.gstmaker.com/privacy/<domain>` (verified owners exclusively lock their portal & grievance email via DNS TXT or HTML meta tag).
+- Visitors can verify their email via server-side OTP and submit **Withdraw**, **Erase Data**, **Access Info**, or **Correction** requests with a 500-char **Request Details** field.
+- Automatically sends HTML-escaped email and signed HMAC-SHA256 webhook alerts to the verified business owner with a statutory completion checklist.
 
-### 5. Multi-Client Agency Dashboard
+### 5. Official SDKs & WordPress Plugin
+- **WordPress.org Plugin:** [`consentdrop-dpdp-consent`](https://wordpress.org/plugins/consentdrop-dpdp-consent/)
+- **React / Next.js SDK:** `@consentdrop/react` (npm)
+- **React Native / Expo SDK:** `@consentdrop/react-native` v1.4.1 (npm)
+- **Flutter SDK:** `consentdrop` v1.4.1 (pub.dev)
+
+### 6. Multi-Client Agency Dashboard
 - Manage multiple client domains under one login.
 - Generate client-facing PDF readiness reports and white-label the footer badge and Data-Rights portal.
 
@@ -86,8 +92,8 @@ Global GDPR cookie tools are dollar-priced and ignore Indian DPDP requirements, 
 
 | Plan | Price (INR) | Limits & Key Unlocks |
 |---|---|---|
-| **Free Forever** | ₹0 | 1 domain, 500 consent logs/mo, English notice, 30-day log history, *"Powered by ConsentDrop"* badge |
-| **Business** | ₹499/mo or ₹4,999/yr | Remove branding, 25,000 logs/mo, 3-year audit export (PDF/CSV), Hindi + regional languages, erasure email alerts |
+| **Free Forever** | ₹0 | 1 domain, 2,000 consent logs/mo, English notice, 30-day log history, *"Powered by ConsentDrop"* badge |
+| **Business** | ₹499/mo or ₹4,999/yr | Remove branding, 25,000 logs/mo, 3-year audit export (PDF/CSV), English + 22 Schedule VIII Indian languages, erasure email alerts |
 | **Agency** | ₹1,999/mo or ₹19,999/yr | Up to 15 client domains, multi-client workspace, white-label Data-Rights portal, client PDF reports |
 
 ---
@@ -127,7 +133,7 @@ Built as a **100% TypeScript serverless stack** with no separate backend languag
 3. **Publish Config:** Dashboard saves notice version (`v1`) to Postgres and pushes a cached public config JSON to Cloudflare R2.
 4. **Copy Snippet:** User gets their 1-line script tag:
    ```html
-   <script src="[https://cdn.consentdrop.in/widget.js](https://cdn.consentdrop.in/widget.js)" data-site-key="cd_live_xxxxxxxx" defer></script>
+   <script src="https://consentdrop-cdn.gstmaker.com/widget.js" data-site-key="cd_live_xxxxxxxx" defer></script>
    ```
 
 ### 4. SaaS Dashboard (`/dashboard`)
@@ -157,10 +163,12 @@ Built as a **100% TypeScript serverless stack** with no separate backend languag
 - **Append-Only Consent Vault (Tamper-Evident):** A PostgreSQL `BEFORE UPDATE OR DELETE` trigger blocks modifications or deletions on `consent_logs`, ensuring audit trails cannot be silently altered.
 - **Cryptographic Proof (`SHA-256`):** Each consent log stores a server-computed `SHA-256` hash of `(site_id + subject_hash + notice_version + purposes + timestamp)`.
 - **Strict Tenant Isolation (RLS):** Every dashboard table enforces Supabase **Row Level Security (RLS)** policies scoped to `auth.uid()` and `workspace_members`, preventing cross-account data access.
-- **Domain Origin Lock & Rate Limiting:** Public Edge Functions validate the HTTP `Origin` header against the domain registered to `site_key`, combined with Cloudflare Edge rate limiting to block log-flooding spam.
-- **Data Minimization:** ConsentDrop never intercepts or stores sensitive form values (like passwords, medical notes, or payment info)—only consent metadata, notice version, and hashed subject references.
-- **Webhook Integrity:** All Razorpay billing webhooks verify the `x-razorpay-signature` header using HMAC-SHA256 via Web Crypto APIs before updating subscription status.
-- **SSRF Protection on Free Scanner:** The scanner validates DNS resolution and blocks private/loopback IP ranges (`127.0.0.0/8`, `10.0.0.0/8`, `169.254.169.254`, etc.), enforces a 5-second timeout, and caps response body size at 2 MB.
+- **Domain Origin Lock & Rate Limiting:** Public Edge Functions validate HTTP `Origin` / `Referer` against the registered domain with strict action validation (`granted` / `withdrawn`), combined with Cloudflare Edge rate limiting.
+- **Domain Ownership Verification:** Sites verify ownership via DNS TXT (`_consentdrop.<domain>`) or HTML `<meta name="consentdrop-verify">`, protected by a PostgreSQL partial unique index and anti-spoof trigger so only the verified owner controls `/privacy/[domain]` and receives erasure tickets.
+- **Server-Side OTP Verification:** Email OTP challenges for `/privacy/[domain]` and Under-18 Parental Age-Gate store salted HMAC-SHA256 hashes server-side (`otp_challenges`: max 5 attempts, atomic single-use, purpose-bound).
+- **Data Minimization & Zero Dashboard Trackers:** ConsentDrop never stores sensitive form values — only consent metadata, notice version, and hashed subject references. Third-party analytics (GA4/Clarity) are excluded from authenticated dashboard, portal, and auth routes.
+- **Webhook Integrity & Idempotent Billing:** Razorpay payments and webhooks verify `x-razorpay-signature` using timing-safe HMAC-SHA256, INR amount/currency/status checks, and a unique `billing_payments` replay ledger. Outbound webhooks enforce HTTPS port 443, reject private/loopback/IPv6-mapped hosts, and disable HTTP redirects.
+- **SSRF Protection on Free Scanner & Domain Verifier:** Validates DNS/DoH resolution, blocks private/loopback/IPv4-mapped IPv6 ranges (`127.0.0.0/8`, `10.0.0.0/8`, `169.254.169.254`, `100.64.0.0/10`, `::`, `::ffff:*`, etc.), enforces strict timeouts, and caps response body size.
 
 ---
 
@@ -198,9 +206,8 @@ consentdrop/
 
 ### 1. Clone & Install
 ```bash
-git clone [https://github.com/](https://github.com/)<your-username>/consentdrop.git
-cd consentdrop
-npm install
+git clone https://github.com/adityasysnet/Consent-Drop.git
+cd Consent-Drop
 ```
 
 ### 2. Configure Environment Variables
@@ -208,13 +215,13 @@ Create `apps/web/.env.local`:
 
 ```env
 # Supabase
-NEXT_PUBLIC_SUPABASE_URL=[https://your-project.supabase.co](https://your-project.supabase.co)
+NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
 SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
 
 # App & CDN
 NEXT_PUBLIC_APP_URL=http://localhost:3000
-NEXT_PUBLIC_WIDGET_CDN_URL=[https://cdn.consentdrop.in](https://cdn.consentdrop.in)
+NEXT_PUBLIC_WIDGET_CDN_URL=https://consentdrop-cdn.gstmaker.com
 
 # Cloudflare R2 (for publishing cached site configs)
 R2_ACCOUNT_ID=your-r2-account-id
