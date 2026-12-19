@@ -6,12 +6,16 @@ class ConsentDropClient {
   /// Your ConsentDrop site key from https://consentdrop.gstmaker.com.
   final String siteKey;
 
+  /// Optional mobile bundle ID / package name (e.g. com.mybrand.app).
+  final String? appId;
+
   /// Consent logging API endpoint.
   final String endpoint;
 
   /// Creates a new [ConsentDropClient] instance.
   const ConsentDropClient({
     required this.siteKey,
+    this.appId,
     this.endpoint =
         'https://afnlmsygvgzyonshnxey.supabase.co/functions/v1/log-consent',
   });
@@ -21,22 +25,32 @@ class ConsentDropClient {
     required String subjectHash,
     required List<String> purposes,
     String language = 'English',
-    String action = 'grant',
+    String action = 'granted',
     int noticeVersion = 1,
   }) async {
-    final res = await http.post(
-      Uri.parse(endpoint),
-      headers: {'Content-Type': 'application/json'},
-      body: jsonEncode({
-        'site_key': siteKey,
-        'subject_hash': subjectHash,
-        'purposes': purposes,
-        'language': language,
-        'action': action,
-        'notice_version': noticeVersion,
-      }),
-    );
-    return res.statusCode >= 200 && res.statusCode < 300;
+    final normalizedAction =
+        (action == 'withdraw' || action == 'withdrawn') ? 'withdrawn' : 'granted';
+    final headers = <String, String>{'Content-Type': 'application/json'};
+    if (appId != null && appId!.isNotEmpty) {
+      headers['X-App-Id'] = appId!;
+    }
+    try {
+      final res = await http.post(
+        Uri.parse(endpoint),
+        headers: headers,
+        body: jsonEncode({
+          'site_key': siteKey,
+          'subject_hash': subjectHash,
+          'purposes': purposes,
+          'language': language,
+          'action': normalizedAction,
+          'notice_version': noticeVersion,
+        }),
+      );
+      return res.statusCode >= 200 && res.statusCode < 300;
+    } catch (_) {
+      return false;
+    }
   }
 
   /// Withdraws previously granted consent for the specified [purposes].
@@ -47,7 +61,7 @@ class ConsentDropClient {
     return logConsent(
       subjectHash: subjectHash,
       purposes: purposes,
-      action: 'withdraw',
+      action: 'withdrawn',
     );
   }
 }

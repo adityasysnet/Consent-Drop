@@ -1,6 +1,6 @@
 {
   "name": "@consentdrop/react-native",
-  "version": "1.0.0",
+  "version": "1.4.1",
   "description": "Official React Native & Expo SDK for ConsentDrop — India DPDP Act, 2023 & DPDP Rules, 2025 Consent Management.",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
